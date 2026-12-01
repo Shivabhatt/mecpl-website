@@ -1,0 +1,19 @@
+/* Scope every visual change to Projects. */
+@layer mecpl-font-spec {
+  .site-typography .completed-projects-page #project-metrics .project-metric-value,
+  .site-typography .completed-projects-page #project-metrics .project-metric-value .animated-counter,
+  .site-typography .completed-projects-page #project-metrics .project-metric-value .animated-counter__visual {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif !important;
+    font-weight: 500 !important;
+    font-synthesis: none !important;
+  }
+}
+#project-explorer [data-project-filter-hidden="true"] {
+  display: none !important;
+}
+#project-explorer [data-testid^="button-project-map-"],
+#project-explorer [data-testid^="button-project-map-"] *,
+#project-explorer [data-testid="project-map-filtered-location"],
+#project-explorer [data-testid="project-map-filtered-location"] * {
+  cursor: pointer !important;
+}

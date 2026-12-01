@@ -105,3 +105,18 @@ const applyUpdates = () => {
 applyUpdates();
 const observer = new MutationObserver(applyUpdates);
 observer.observe(document.documentElement, { childList: true, subtree: true });
+
+// Load the selective Projects release on direct visits and client-side navigation.
+const loadProjectsUpdate = () => {
+  if (!document.querySelector("#project-explorer") || window.__mecplProjectsUpdateLoaded) return;
+  window.__mecplProjectsUpdateLoaded = true;
+  const script = document.createElement("script");
+  script.src = "/assets/projects-page-updates-20261202.js";
+  script.onerror = () => {
+    window.__mecplProjectsUpdateLoaded = false;
+    console.error("Unable to load the Projects-page update.");
+  };
+  document.head.append(script);
+};
+loadProjectsUpdate();
+new MutationObserver(loadProjectsUpdate).observe(document.documentElement, { childList: true, subtree: true });
