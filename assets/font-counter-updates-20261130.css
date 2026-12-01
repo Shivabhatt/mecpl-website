@@ -1,0 +1,10 @@
+/* Selective typography refinements requested for non-Contact pages. */
+@layer mecpl-font-spec {
+  .mecpl-font-spec .mecpl-role-hero-company.home-intro-label,
+  .site-typography .completed-projects-page .about-label-font,
+  .site-typography .cert-page .cert-hero .cert-eyebrow,
+  .mecpl-awards-page.emblem-root .emblem-hero .emblem-eyebrow {
+    font-weight: 700 !important;
+    font-synthesis: none !important;
+  }
+}
