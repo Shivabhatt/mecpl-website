@@ -33,20 +33,13 @@ const enhanceFooter = () => {
   if (oldCompany) oldCompany.remove();
   if (oldTagline) oldTagline.remove();
 
-  const trust = createElement("h3", "home-footer-trust-heading");
-  const firstLine = createElement("span", "home-footer-trust-line");
-  firstLine.append(
-    createElement("span", "home-footer-trust-rank", "No. 1"),
-    createElement("span", "home-footer-trust-emphasis", "Trusted"),
+  const company = createElement("h3", "home-footer-company-name");
+  company.append(
+    createElement("span", "home-footer-company-name__title", "Millennium"),
+    createElement("span", "home-footer-company-name__detail", "Engineers & Contractors Pvt. Ltd."),
   );
-  const secondLine = createElement("span", "home-footer-trust-line home-footer-trust-line--secondary");
-  secondLine.append(
-    createElement("span", "home-footer-trust-descriptor", "Contractor"),
-    createElement("span", "home-footer-trust-location", "in Pune"),
-  );
-  trust.append(firstLine, secondLine);
-  copy.append(trust);
-  brand.setAttribute("aria-label", "MECPL, No. 1 Trusted Contractor in Pune");
+  copy.append(company);
+  brand.setAttribute("aria-label", "Millennium Engineers & Contractors Pvt. Ltd.");
 
   const band = createElement("div", "home-footer-band");
   const cta = createElement("div", "home-footer-cta");
@@ -101,6 +94,18 @@ const enhanceFooter = () => {
 installStyles();
 const applyUpdates = () => {
   enhanceFooter();
+  document.querySelectorAll("footer.home-site-footer .home-footer-copy").forEach((copy) => {
+    if (copy.querySelector(".home-footer-company-name")) return;
+    const previous = copy.querySelector(".home-footer-trust-heading");
+    if (!previous) return;
+    const company = createElement("h3", "home-footer-company-name");
+    company.append(
+      createElement("span", "home-footer-company-name__title", "Millennium"),
+      createElement("span", "home-footer-company-name__detail", "Engineers & Contractors Pvt. Ltd."),
+    );
+    previous.replaceWith(company);
+    copy.closest(".home-footer-brand")?.setAttribute("aria-label", "Millennium Engineers & Contractors Pvt. Ltd.");
+  });
 };
 applyUpdates();
 const observer = new MutationObserver(applyUpdates);

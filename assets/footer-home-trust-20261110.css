@@ -1,3 +1,32 @@
+/* Approved company-name lockup; keep natural spacing and left alignment. */
+@layer mecpl-font-spec {
+  .mecpl-font-spec footer .home-footer-company-name {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+    color: #ffffff;
+    text-align: left;
+  }
+  .mecpl-font-spec footer .home-footer-company-name__title {
+    font-family: var(--mecpl-font-display) !important;
+    font-size: 30px !important;
+    font-weight: var(--mecpl-spec-weight-display) !important;
+    line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-transform: uppercase !important;
+    white-space: nowrap;
+  }
+  .mecpl-font-spec footer .home-footer-company-name__detail {
+    font-family: "Montserrat", sans-serif !important;
+    font-size: clamp(7px, 0.76vw, 11px) !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap;
+  }
+}
 .home-site-footer .home-footer-main {
   width: 100%;
   max-width: none;
