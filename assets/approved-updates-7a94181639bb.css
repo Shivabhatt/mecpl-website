@@ -1,0 +1,203 @@
+
+/* Approved text colours, input scrolling, Careers refinements and footer only. */
+.about-page .purpose-ref-card:first-child .purpose-ref-copy > p,
+.about-page .abt-leadership-grid > div:first-child p,
+.about-page .abt-sector-tab > span,
+.completed-projects-page [data-testid="section-projects-intro"] p {color:var(--color-mecpl-text, #232529)!important}
+html.lenis {scroll-behavior:auto!important}
+[data-scroll-reveal], [data-scroll-reveal="image"] img {will-change:auto!important}
+.careers-page .careers-category-row {grid-template-columns:minmax(0,1fr) 182px}
+@media(min-width:761px){.careers-page .careers-category-row {grid-template-columns:minmax(0,1fr) 188px}}
+@media(min-width:1024px){.careers-page #career-paths .careers-category-list {grid-template-columns:max-content 182px}}
+.home-site-footer :is(.home-footer-navigation-link,.home-footer-tagline,.home-footer-contact-row,.home-footer-affiliation-label,.home-footer-link,.home-footer-bottom-inner p,.home-footer-policies,.home-footer-cta-text span) {color:#ffffff!important}
+/* Career-path photos share the values section's mobile gutters. */
+@media (max-width: 767px) {
+  .careers-page #career-paths .careers-category-container {
+    padding-inline: 20px;
+  }
+
+  .careers-page #career-paths .careers-category-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 12px;
+    min-height: 0;
+    padding: 18px 0 20px;
+  }
+
+  .careers-page #career-paths .careers-category-copy {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .careers-page #career-paths .careers-category-image {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 20px;
+    justify-self: stretch;
+  }
+}
+
+/* Values — mobile only: compact vertical index list instead of a horizontal scroller. */
+@media (max-width: 767px) {
+  .careers-page #career-principles .career-principles-inner {
+    padding-inline: 20px;
+    box-sizing: border-box;
+  }
+
+  .careers-page #career-principles .career-principles-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+    border-top: 2px solid #ec3338;
+    background: #f3f4f6;
+  }
+
+  .careers-page #career-principles .career-principle-card {
+    display: grid;
+    flex: none;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 6px;
+    min-height: 0;
+    padding: 20px 18px 22px 16px;
+    border: 0;
+    border-bottom: 1px solid rgba(35, 37, 41, 0.1);
+    background: transparent;
+    scroll-snap-align: none;
+  }
+
+  .careers-page #career-principles .career-principle-card:last-child {
+    border-bottom: 0;
+  }
+
+  .careers-page #career-principles .career-principle-icon {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    width: 28px;
+    height: 28px;
+    margin-top: 1px;
+  }
+
+  .careers-page #career-principles .career-principle-card h3 {
+    grid-column: 2;
+    align-self: center;
+  }
+
+  .careers-page #career-principles .career-principle-card p {
+    grid-column: 2;
+    max-width: 52ch;
+  }
+
+  .careers-page #career-principles .career-principle-card:hover,
+  .careers-page #career-principles .career-principle-card:focus-within {
+    border-color: rgba(35, 37, 41, 0.1);
+    background: #f8f8f9;
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+@layer mecpl-font-spec {
+  @media (max-width: 767px) {
+    .site-typography .careers-page #career-principles .career-principle-card h3 {
+      font-size: 17px !important;
+      line-height: 1.25 !important;
+    }
+
+    .site-typography .careers-page #career-principles .career-principle-card p {
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+    }
+  }
+}
+
+.fm-root { display: none; }
+
+@media (max-width: 767.98px) {
+  .home-site-footer .fm-desktop-only { display: none !important; }
+  .home-site-footer .fm-root {
+    display: block;
+    padding: 32px 24px 20px;
+    background: #cf2e2e;
+    color: #fff;
+  }
+  .fm-brand { display: flex; align-items: center; gap: 12px; }
+  .fm-badge { flex: 0 0 auto; }
+  .fm-name { display: flex; flex-direction: column; margin: 0; min-width: 0; }
+  .fm-name-detail { margin-top: 4px; color: #ffffff; }
+  .fm-description { margin: 26px 0 10px; max-width: 32ch; color: #ffffff; }
+  .fm-certifications { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #fff; text-decoration: none; }
+  .fm-contact { display: flex; flex-direction: column; margin-top: 12px; }
+  .fm-contact-link { display: flex; align-items: center; gap: 12px; min-height: 40px; color: #ffffff; text-decoration: none; }
+  .fm-contact-link svg { flex: 0 0 auto; }
+  .fm-social { display: flex; gap: 10px; margin-top: 16px; }
+  .home-site-footer .fm-social-link { width: 40px; height: 40px; min-width: 40px; }
+  .fm-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 16px;
+    margin-top: 28px;
+    padding: 12px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .fm-cta-title { grid-column: 1; align-self: end; margin: 0; text-align: left; }
+  .fm-cta-description { grid-column: 1; align-self: start; margin: 0; text-align: left; color: #ffffff; }
+  .fm-cta-btn {
+    grid-column: 2; grid-row: 1 / span 2;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: auto; min-height: 50px; padding: 12px 14px; white-space: nowrap;
+    border: 0; border-radius: 0; background: #fff; color: #b82128; text-decoration: none;
+    font: 600 11px/1.4 var(--mecpl-font-ui), sans-serif; cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+  .fm-cta-btn:hover { background: #232529; color: #fff; }
+  .fm-bottom { position: relative; margin-top: 32px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / 25%); text-align: center; color: #ffffff; }
+  .fm-bottom p { margin: 0; }
+  .fm-policies { display: flex; justify-content: center; gap: 16px; margin-top: 6px; }
+  .fm-back-top {
+    position: absolute; right: 0; top: -22px;
+    display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border: 1px solid rgb(255 255 255 / 35%); border-radius: 50%;
+    background: #bf272d; color: #fff; cursor: pointer;
+  }
+  .fm-root :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+}
+
+@layer mecpl-font-spec {
+  @media (max-width: 767.98px) {
+    .site-typography footer .fm-root .fm-name-title {
+      font-family: var(--mecpl-font-display), sans-serif !important;
+      font-size: 30px !important; font-weight: 500 !important; line-height: 1.1 !important;
+    }
+    .site-typography footer .fm-root .fm-name-detail {
+      font-size: 10px !important; line-height: 1.5 !important;
+    }
+    .site-typography footer .fm-root :is(.fm-description, .fm-contact-link, .fm-contact-link span, .fm-certifications) {
+      font-size: 14px !important; line-height: 1.6 !important;
+    }
+    .site-typography footer .fm-root .fm-certifications { font-weight: 600 !important; }
+    .site-typography footer .fm-root .fm-cta-title {
+      font-family: var(--mecpl-font-display), sans-serif !important;
+      font-size: clamp(18px, 5.5vw, 28px) !important; font-weight: 500 !important; line-height: 1.15 !important;
+    }
+    .site-typography footer .fm-root .fm-cta-description {
+      font-size: 11px !important; line-height: 1.5 !important;
+    }
+    .site-typography footer .fm-root .fm-cta-btn {
+      font-size: 11px !important; font-weight: 600 !important; line-height: 1.4 !important;
+    }
+    .site-typography footer .fm-root :is(.fm-bottom p, .fm-policies span) {
+      font-size: 10px !important; line-height: 1.5 !important;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-cta-btn { transition: none; }
+}
+
