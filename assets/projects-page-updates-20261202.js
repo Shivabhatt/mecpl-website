@@ -22,12 +22,12 @@
     // Initialize only Projects counters when entering through that route.
     document.querySelectorAll(".completed-projects-page .project-metric-value").forEach((element) => {
       if (element.dataset.mecplCounterReady) return;
-      const original = element.textContent.trim();
+      const original = element.textContent.trim().replace(/\.\d+$/, "");
       const target = Number(original.replace(/,/g, ""));
       if (!Number.isFinite(target)) return;
       element.dataset.mecplCounterReady = "true";
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const digits = original.match(/\.(\d+)/)?.[1].length || 0;
+      const digits = 0;
       const format = new Intl.NumberFormat("en-IN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
       element.textContent = format.format(0);
       const counterObserver = new IntersectionObserver(([entry]) => {

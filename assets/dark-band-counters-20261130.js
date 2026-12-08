@@ -9,7 +9,8 @@
   let intersectionObserver;
 
   const describe = (element) => {
-    const original = element.textContent?.trim() ?? "";
+    const rawText = element.textContent?.trim() ?? "";
+    const original = element.matches(".project-metric-value") ? rawText.replace(/\.\d+$/, "") : rawText;
     const suffix = original.endsWith("%") ? "%" : "";
     const rawValue = original.replace(/,/g, "").replace(/%$/, "").trim();
     const target = Number(rawValue);
@@ -20,9 +21,7 @@
       element.closest(".cert-stats > div")?.querySelector("span")?.textContent
         ?.toLowerCase()
         .includes("recertification") ?? false;
-    const decimalDigits = isProjectMetric
-      ? (original.match(/\.(\d+)/)?.[1]?.length ?? 0)
-      : 0;
+    const decimalDigits = 0;
     const formatter = new Intl.NumberFormat("en-IN", {
       minimumFractionDigits: decimalDigits,
       maximumFractionDigits: decimalDigits,
