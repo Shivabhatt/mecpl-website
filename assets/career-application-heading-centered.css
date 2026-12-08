@@ -1,0 +1,13 @@
+/* Keep the Careers application title centered as a bounded mobile grid item. */
+@media (max-width: 767px) {
+  .site-typography .careers-page #apply-form .ap-intro h2 {
+    justify-self: center;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .site-typography .careers-page #apply-form .ap-intro p {
+    margin-inline: auto;
+    text-align: center;
+  }
+}
