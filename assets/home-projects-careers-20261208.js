@@ -26,7 +26,8 @@
       video.setAttribute("aria-hidden", "true");
 
       const overlay = document.createElement("div");
-      overlay.className = "absolute inset-0 bg-black/20";
+      overlay.className = "absolute inset-0 bg-black/40";
+      overlay.style.backgroundColor = "rgba(0, 0, 0, 0.4)";
       overlay.setAttribute("aria-hidden", "true");
       overlay.dataset.mecplProjectsHeroOverlay = "true";
 
