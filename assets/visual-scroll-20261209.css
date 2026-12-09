@@ -1,0 +1,125 @@
+.cert-hero,
+.emblem-hero,
+.contact-hero,
+.careers-hero-background {
+  transform-origin: center top;
+  will-change: transform, border-radius;
+}
+
+.cert-hero > .mecpl-scroll-background,
+.emblem-hero > .mecpl-scroll-background {
+  display: block;
+}
+
+.mecpl-scroll-background {
+  inset: -8%;
+  pointer-events: none;
+}
+
+.cert-hero-shade,
+.emblem-hero-shade,
+.contact-hero__veil {
+  will-change: opacity;
+}
+
+.cert-hero-inner,
+.emblem-hero-content,
+.contact-hero__content {
+  will-change: transform, opacity;
+}
+
+.careers-hero-background {
+  will-change: transform, filter;
+}
+
+.mecpl-live-story-film {
+  position: relative;
+  background: #fff;
+}
+
+.mecpl-live-story-film__heading {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) 24px 34px;
+  text-align: center;
+}
+
+@layer mecpl-font-spec {
+  .site-typography .about-page .mecpl-live-story-film__heading h2 {
+    margin: 0;
+    color: #232529;
+    font-family: "Barlow Condensed", sans-serif !important;
+    font-size: 48px !important;
+    font-weight: 500 !important;
+    line-height: 1.08 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+
+  .site-typography .about-page .mecpl-live-story-film__heading p {
+    max-width: 720px;
+    margin: 18px auto 0;
+    color: #5b6067;
+    font-family: "Manrope", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.7 !important;
+    letter-spacing: normal !important;
+    text-align: center;
+    text-transform: none !important;
+    text-wrap: balance;
+  }
+}
+
+.mecpl-live-story-film__stage {
+  position: relative;
+  height: 300vh;
+  background: #fff;
+}
+
+.mecpl-live-story-film__pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+}
+
+.mecpl-live-story-film__frame {
+  width: 95vw;
+  height: 95vh;
+  overflow: hidden;
+  background: #080a0d;
+  transform: scale(0.5);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.mecpl-live-story-film__frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #080a0d;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mecpl-live-story-film__stage {
+    height: auto;
+  }
+
+  .mecpl-live-story-film__pin {
+    position: relative;
+    height: min(80vh, 720px);
+  }
+
+  .mecpl-live-story-film__frame {
+    width: 95vw;
+    height: min(70vh, 630px);
+    transform: none;
+  }
+}
