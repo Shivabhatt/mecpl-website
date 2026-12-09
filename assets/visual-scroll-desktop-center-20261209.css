@@ -1,0 +1,33 @@
+@media (min-width: 768px) {
+  .mecpl-live-story-film__heading {
+    display: flex;
+    width: min(100%, 980px);
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    margin-inline: auto;
+  }
+
+  .mecpl-live-story-film__heading h2 {
+    width: 100%;
+    align-self: center;
+  }
+
+  .mecpl-live-story-film__heading p {
+    width: min(100%, 720px);
+    align-self: center;
+    margin: 18px auto 0;
+  }
+
+  .mecpl-live-story-film__frame {
+    margin-inline: auto;
+  }
+
+  @layer mecpl-font-spec {
+    .site-typography .about-page .mecpl-live-story-film__heading,
+    .site-typography .about-page .mecpl-live-story-film__heading h2,
+    .site-typography .about-page .mecpl-live-story-film__heading p {
+      text-align: center !important;
+    }
+  }
+}
