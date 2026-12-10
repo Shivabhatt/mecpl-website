@@ -7,3 +7,7 @@
 .about-page .abt-cta-section .abt-cta-description {
   color: #fff !important;
 }
+
+.about-page #certifications .about-label-font {
+  color: #EC3338 !important;
+}
