@@ -112,14 +112,20 @@
   }
 
   function updateFeaturedProjectImage() {
-    const slides = Array.from(document.querySelectorAll("#featured-projects .mlg-slide"));
-    const slide = slides.find((item) =>
-      normalize(item.querySelector("img")?.alt).includes("Kalpataru Jade Residences"),
+    const images = new Set(
+      document.querySelectorAll(
+        '#featured-projects a[aria-label*="Kalpataru Jade Residences"] img',
+      ),
     );
-    const image = slide?.querySelector("img");
-    if (image && !image.getAttribute("src")?.endsWith("/assets/projects/Kalpataru.jpeg")) {
-      image.src = "/assets/projects/Kalpataru.jpeg";
-    }
+    document
+      .querySelectorAll('.mecpl-preloader .mecpl-loader-extra[src*="KRC-scaled-e1700730314593.jpg"]')
+      .forEach((image) => images.add(image));
+
+    images.forEach((image) => {
+      if (!image.getAttribute("src")?.endsWith("/assets/projects/Kalpataru.jpeg")) {
+        image.src = "/assets/projects/Kalpataru.jpeg";
+      }
+    });
   }
 
   function updatePeopleMetrics() {
