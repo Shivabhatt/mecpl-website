@@ -61,7 +61,7 @@
     if (heading && normalize(heading.textContent) === "GIANT BEHIND THE GIANTS") {
       const template = heading.querySelector(".hp-banner-line");
       const inlineStyle = template?.getAttribute("style");
-      const lines = ["ENGINEERING EXCELLENCE.", "BUILDING LEGACIES."].map((copy) => {
+      const lines = ["ENGINEERING EXCELLENCE", "BUILDING LEGACIES"].map((copy) => {
         const line = document.createElement("div");
         line.className = "hp-banner-line";
         if (inlineStyle) line.setAttribute("style", inlineStyle);
@@ -168,7 +168,7 @@
     line.replaceChildren(
       document.createTextNode("45+ Years of Building"),
       document.createElement("br"),
-      document.createTextNode("with Purpose and Precision."),
+      document.createTextNode("with Purpose and Precision"),
     );
   }
 
