@@ -1,0 +1,64 @@
+/* MECPL selective release 2026-12-17: 70px banner headings, Awards hero balance, crisp Barlow Condensed 500 section headings */
+@layer mecpl-font-spec {
+  .mecpl-shared-fonts main h1,
+  .site-typography .home-page-typography h1.hp-banner-title.mecpl-role-hero-title,
+  .site-typography .home-page-typography h1.hp-banner-title .hp-banner-line,
+  .site-typography .about-page h1.about-hero-title,
+  .site-typography .about-page h1.about-hero-title .hp-banner-line {
+    font-size: 4.375rem !important;
+  }
+  @media (max-width: 1023px) {
+    .mecpl-shared-fonts main h1 {
+      font-size: clamp(36px, 7vw, 64px) !important;
+    }
+  }
+}
+
+@layer mecpl-typography {
+  .site-typography {
+    --mecpl-type-shared-banner: 4.375rem;
+  }
+  .site-typography .completed-projects-page h1.hp-banner-title,
+  .site-typography .completed-projects-page h1.hp-banner-title .hp-banner-line,
+  .site-typography .cert-page #cert-title,
+  .site-typography .mecpl-awards-page #emblem-title,
+  .site-typography .careers-page h1.careers-hero-title {
+    font-size: 4.375rem !important;
+  }
+  @media (max-width: 1023px) {
+    .site-typography .completed-projects-page h1.hp-banner-title,
+    .site-typography .completed-projects-page h1.hp-banner-title .hp-banner-line,
+    .site-typography .cert-page #cert-title,
+    .site-typography .mecpl-awards-page #emblem-title,
+    .site-typography .careers-page h1.careers-hero-title {
+      font-size: clamp(36px, 7vw, 64px) !important;
+    }
+  }
+  .site-typography .completed-projects-page h2:not(.mecpl-type-card-title),
+  .site-typography .completed-projects-page #architecture-approach h2,
+  .site-typography .projects-page #project-contact h2,
+  .site-typography .ongoing-projects-page [data-testid="section-ongoing-cta"] h2,
+  .site-typography .ongoing-projects-page .space-y-3 > h1,
+  .site-typography .cert-page .cert-standards h2,
+  .site-typography .mecpl-awards-page .emblem-intro-copy h2,
+  .site-typography .mecpl-awards-page .emblem-featured-heading h2,
+  .site-typography .mecpl-awards-page .aw-gal h2,
+  .site-typography .mecpl-awards-page .aw-gallery-intro h2,
+  .site-typography .mecpl-awards-page .aw-group h2,
+  .site-typography .mecpl-awards-page .aw-cta h2,
+  .site-typography .mecpl-awards-page .aw-issuer-copy h2,
+  .site-typography .mecpl-awards-page .wof-header .wof-title,
+  .site-typography .mecpl-awards-page .emblem-closing-copy h2,
+  .site-typography .cert-awards-cta #cert-awards-cta-title,
+  .site-typography .completed-projects-page #project-explorer h2.project-map-detail-title {
+    font-weight: 500 !important;
+    font-synthesis: none !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+}
+
+.emblem-hero-content > p {
+  max-width: 560px;
+  text-wrap: balance;
+}
