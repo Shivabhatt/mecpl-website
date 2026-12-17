@@ -8,13 +8,18 @@
   function captureHero(hero, background, overlay, content) {
     if (!hero || hero.dataset.mecplScrollReady === "true") return;
 
-    let animatedBackground = background;
-    if (!animatedBackground) {
+    let animatedBackgrounds = Array.isArray(background)
+      ? background.filter(Boolean)
+      : background
+        ? [background]
+        : [];
+
+    if (!animatedBackgrounds.length) {
       const computed = getComputedStyle(hero);
       if (computed.backgroundImage && computed.backgroundImage !== "none") {
-        animatedBackground = document.createElement("div");
-        animatedBackground.className = "mecpl-scroll-background";
-        Object.assign(animatedBackground.style, {
+        const bgEl = document.createElement("div");
+        bgEl.className = "mecpl-scroll-background";
+        Object.assign(bgEl.style, {
           position: "absolute",
           inset: "-8%",
           zIndex: "0",
@@ -25,28 +30,68 @@
           backgroundRepeat: computed.backgroundRepeat,
           backgroundColor: computed.backgroundColor,
         });
-        hero.prepend(animatedBackground);
+        hero.prepend(bgEl);
         hero.style.backgroundImage = "none";
+        animatedBackgrounds = [bgEl];
       }
     }
 
-    if (!animatedBackground) return;
+    if (!animatedBackgrounds.length) return;
 
     hero.dataset.mecplScrollReady = "true";
     hero.style.transformOrigin = "center top";
     hero.style.willChange = "transform, border-radius";
     hero.style.overflow = "hidden";
-    animatedBackground.style.willChange = "transform, filter";
+    for (const bg of animatedBackgrounds) {
+      bg.style.willChange = "transform, filter";
+    }
     if (overlay) {
       overlay.style.willChange = "opacity";
       overlay.dataset.mecplScrollBaseOpacity = getComputedStyle(overlay).opacity;
     }
     if (content) content.style.willChange = "transform, opacity";
 
-    heroStates.add({ hero, background: animatedBackground, overlay, content });
+    heroStates.add({ hero, backgrounds: animatedBackgrounds, overlay, content });
   }
 
   function attachHeroes() {
+    const home = document.querySelector('[data-testid="section-hero"]');
+    if (home) {
+      const homeVideos = [...home.querySelectorAll("video")];
+      const homeContent =
+        home.querySelector(".home-hero-scroll-content") ||
+        home.querySelector("h1")?.closest("div[style*='z-index: 10'], div[style*='zIndex']") ||
+        home.querySelector("h1")?.parentElement?.parentElement;
+      const homeOverlay =
+        home.querySelector(".home-hero-scroll-shade") ||
+        [...home.children].find((child) => child instanceof HTMLElement && child.tagName === "DIV" && child.style.zIndex === "1");
+      captureHero(home, homeVideos, homeOverlay, homeContent);
+    }
+
+    const projects = document.querySelector('[data-testid="section-projects-hero"]');
+    if (projects) {
+      const projectBgs = [...projects.querySelectorAll("img, video")];
+      const projectContent =
+        projects.querySelector(".projects-hero-scroll-content") ||
+        projects.querySelector("h1")?.closest("div.relative");
+      const projectOverlay =
+        projects.querySelector(".projects-hero-scroll-shade") ||
+        projects.querySelector(".bg-black\\/40");
+      captureHero(projects, projectBgs, projectOverlay, projectContent);
+    }
+
+    const about = document.querySelector('[data-testid="section-about-story"]');
+    if (about) {
+      const aboutBg = about.querySelector(".about-hero-background");
+      const aboutContent =
+        about.querySelector(".about-hero-scroll-content") ||
+        about.querySelector("h1")?.closest("div");
+      const aboutOverlay =
+        about.querySelector(".about-hero-scroll-shade") ||
+        about.querySelector("div.absolute.inset-0");
+      captureHero(about, aboutBg, aboutOverlay, aboutContent);
+    }
+
     const cert = document.querySelector(".cert-hero");
     if (cert) {
       captureHero(
@@ -89,7 +134,7 @@
         contact,
         contact.querySelector(".contact-hero__image"),
         contact.querySelector(".contact-hero__veil"),
-        contact.querySelector(".contact-hero__content"),
+        contact.querySelector(".contact-hero__left") || contact.querySelector(".contact-hero__content"),
       );
     }
   }
@@ -99,7 +144,7 @@
     const scrollY = window.scrollY;
 
     for (const state of heroStates) {
-      const { hero, background, overlay, content } = state;
+      const { hero, backgrounds, overlay, content } = state;
       if (!hero.isConnected) {
         heroStates.delete(state);
         continue;
@@ -111,8 +156,10 @@
 
       hero.style.transform = `translate3d(0, ${progress * 60}px, 0) scale(${scale})`;
       hero.style.borderRadius = `${progress * 48}px`;
-      background.style.transform = `scale(${1 + progress * 0.2})`;
-      background.style.filter = `blur(${progress * 8}px) brightness(${1 - progress * 0.4})`;
+      for (const bg of backgrounds) {
+        bg.style.transform = `scale(${1 + progress * 0.2})`;
+        bg.style.filter = `blur(${progress * 8}px) brightness(${1 - progress * 0.4})`;
+      }
 
       if (overlay) {
         const baseOpacity = Number.parseFloat(overlay.dataset.mecplScrollBaseOpacity || "1");

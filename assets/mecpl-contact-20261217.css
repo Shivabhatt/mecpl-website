@@ -30,14 +30,21 @@
     letter-spacing: 0 !important;
   }
   .site-typography .mecpl-contact-page .contact-hero h1 {
-    font-size: 4.375rem !important;
-    line-height: 0.92 !important;
+    font-family: var(--mecpl-font-display) !important;
+    font-size: var(--mecpl-type-shared-banner, 4.375rem) !important;
+    font-weight: var(--mecpl-weight-section, 500) !important;
+    font-synthesis: none !important;
+    line-height: 0.96 !important;
+    letter-spacing: -0.04em !important;
     text-transform: uppercase !important;
   }
   .site-typography .mecpl-contact-page .contact-hero h1 * {
     font-family: inherit !important;
     font-size: inherit !important;
     font-weight: inherit !important;
+    line-height: inherit !important;
+    letter-spacing: inherit !important;
+    text-transform: inherit !important;
   }
   .mecpl-contact-page .cp-head h2 {
     font-size: 3rem !important;
@@ -59,6 +66,15 @@
   }
   .mecpl-contact-page :is(p, li, label, input, select, textarea, button, address, a, h3, dd, figcaption, footer, small, span) {
     font-family: var(--cp-ui) !important;
+  }
+  .site-typography .mecpl-contact-page .contact-hero__caps li {
+    font-family: var(--mecpl-font-display) !important;
+    font-size: 20px !important;
+    font-weight: var(--mecpl-spec-weight-display, 500) !important;
+    font-synthesis: none !important;
+    line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-transform: capitalize !important;
   }
   .mecpl-contact-page .cp-why h3 {
     font-family: var(--cp-display) !important;
@@ -85,16 +101,16 @@
   .mecpl-contact-page .contact-hero__subtitle { font-size: 0.875rem !important; }
   .mecpl-contact-page .cp-why p { font-size: 0.75rem !important; }
   .mecpl-contact-page .cp-button { font-size: 0.75rem !important; }
-  @media (max-width: 1100px) {
+  @media (max-width: 1023px) {
     .site-typography .mecpl-contact-page .contact-hero h1 {
-      font-size: clamp(2.75rem, 6vw, 4.375rem) !important;
+      font-size: var(--mecpl-type-shared-banner, clamp(36px, 7vw, 64px)) !important;
     }
   }
 }
 
 .cp-eyebrow {
   margin: 0 0 16px;
-  color: #ff6b6f;
+  color: var(--cp-red);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.24em;
@@ -198,6 +214,7 @@
   color: rgba(248, 246, 243, 0.8);
   font-size: 14px;
   line-height: 1.7;
+  text-wrap: balance;
 }
 
 .contact-hero__caps {
@@ -211,14 +228,14 @@
   list-style: none;
   text-align: left;
 }
-.contact-hero__caps li { display: flex; align-items: center; gap: 11px; font-size: 12px; font-weight: 600; }
+.contact-hero__caps li { display: flex; align-items: center; gap: 11px; color: #fff; font-size: 20px; font-weight: 500; }
 .contact-hero__caps li > span {
   display: grid;
   width: 34px;
   height: 34px;
   flex: 0 0 34px;
   place-items: center;
-  color: #ff7b7e;
+  color: var(--cp-red);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.1);
 }
@@ -237,12 +254,12 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: rgba(248, 246, 243, 0.85);
+  color: #fff;
   font-size: 12px;
   text-decoration: none;
 }
 .contact-hero__details a:hover { color: #fff; }
-.contact-hero__details svg { color: #ff7b7e; }
+.contact-hero__details svg { color: var(--cp-red); }
 
 .contact-hero__metrics {
   display: grid;
@@ -254,8 +271,8 @@
 .contact-hero__metrics dt { color: #fff; font-size: 32px; line-height: 1; }
 .contact-hero__metrics dd {
   margin: 6px 0 0;
-  color: rgba(248, 246, 243, 0.6);
-  font-size: 9px;
+  color: #fff;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -416,19 +433,33 @@
   color: #fff;
 }
 
-/* ---------- 5. Testimonials ---------- */
-.cp-quotes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+/* ---------- 5. Testimonials (single-row full-bleed marquee) ---------- */
+.cp-section--testimonials { padding-inline: 0; }
+.cp-quotes-marquee { width: 100%; overflow: hidden; }
+.cp-quotes-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: cp-marquee-left 48s linear infinite;
+}
+.cp-quotes-marquee:hover .cp-quotes-track { animation-play-state: paused; }
+.cp-quotes {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  gap: 18px;
+  padding-right: 18px;
+}
 .cp-quotes blockquote {
   display: flex;
-  grid-column: span 2;
+  flex: 0 0 auto;
+  width: 390px;
   flex-direction: column;
   margin: 0;
   padding: 32px 30px;
   background: #fff;
   box-shadow: 0 1px 0 var(--cp-line);
 }
-.cp-quotes blockquote:nth-child(4) { grid-column: 2 / span 2; }
-.cp-quotes blockquote:nth-child(5) { grid-column: 4 / span 2; }
 .cp-quotes blockquote > svg { color: var(--cp-red); }
 .cp-quotes p { flex: 1; margin: 16px 0 22px; color: #3e4146; font-size: 14px; line-height: 1.75; }
 .cp-quotes footer { display: flex; flex-direction: column; gap: 3px; padding-top: 16px; border-top: 1px solid var(--cp-line); }
@@ -553,11 +584,6 @@
   .contact-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(340px, 0.95fr); }
   .cp-why, .cp-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cp-creds ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cp-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cp-quotes blockquote,
-  .cp-quotes blockquote:nth-child(4),
-  .cp-quotes blockquote:nth-child(5) { grid-column: auto; }
-  .cp-quotes blockquote:nth-child(5) { grid-column: 1 / -1; }
 }
 
 @media (max-width: 860px) {
@@ -570,6 +596,7 @@
 @media (max-width: 600px) {
   .cp-section { padding: 56px 16px; }
   .cp-section--clients { padding: 50px 0 56px; }
+  .cp-section--testimonials { padding: 56px 0; }
   .cp-head { margin-bottom: 32px; }
   .contact-hero__caps { grid-template-columns: 1fr; max-width: 260px; }
   .contact-hero__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
@@ -577,8 +604,9 @@
   .cp-logos-marquee { gap: 10px; }
   .cp-logos { gap: 10px; padding-right: 10px; }
   .cp-logos li { width: 168px; min-height: 78px; padding: 14px 16px; }
-  .cp-why, .cp-projects, .cp-quotes { grid-template-columns: 1fr; }
-  .cp-quotes blockquote:nth-child(5) { grid-column: auto; }
+  .cp-why, .cp-projects { grid-template-columns: 1fr; }
+  .cp-quotes { gap: 12px; padding-right: 12px; }
+  .cp-quotes blockquote { width: 300px; padding: 24px 22px; }
   .cp-projects figure { aspect-ratio: 4 / 3; }
   .cp-creds li { padding: 18px 10px; }
   .cp-creds strong { font-size: 18px; }
@@ -594,5 +622,11 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
-  .cp-logos-track { animation: none; }
+  .cp-logos-track, .cp-quotes-track { animation: none; }
+}
+
+/* Visual edit: black text for light section subtitles and testimonial quotes */
+.mecpl-contact-page .cp-head:not(.cp-head--dark) p,
+.mecpl-contact-page .cp-quotes p {
+  color: #000;
 }

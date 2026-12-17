@@ -1,4 +1,4 @@
-/* MECPL selective release 2026-12-17: 70px banner headings, Awards hero balance, crisp Barlow Condensed 500 section headings */
+/* MECPL selective release 2026-12-17b: shared heading scales, Title Case headings & CTAs, uniform 500-weight uppercase banners, mobile banner alignment, Contact eyebrow/H1 */
 @layer mecpl-font-spec {
   .mecpl-shared-fonts main h1,
   .site-typography .home-page-typography h1.hp-banner-title.mecpl-role-hero-title,
@@ -18,19 +18,34 @@
   .site-typography {
     --mecpl-type-shared-banner: 4.375rem;
   }
+  .site-typography .mecpl-contact-page .contact-hero__left .cp-eyebrow {
+    font-family: var(--font-montserrat, "Montserrat", sans-serif) !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0.24em !important;
+    text-transform: uppercase !important;
+  }
   .site-typography .completed-projects-page h1.hp-banner-title,
   .site-typography .completed-projects-page h1.hp-banner-title .hp-banner-line,
   .site-typography .cert-page #cert-title,
   .site-typography .mecpl-awards-page #emblem-title,
-  .site-typography .careers-page h1.careers-hero-title {
+  .site-typography .careers-page h1.careers-hero-title,
+  .site-typography .mecpl-contact-page .contact-hero h1 {
+    font-family: var(--mecpl-font-display) !important;
     font-size: 4.375rem !important;
+    font-weight: 500 !important;
+    line-height: 0.96 !important;
+    letter-spacing: -0.04em !important;
+    text-transform: uppercase !important;
   }
   @media (max-width: 1023px) {
     .site-typography .completed-projects-page h1.hp-banner-title,
     .site-typography .completed-projects-page h1.hp-banner-title .hp-banner-line,
     .site-typography .cert-page #cert-title,
     .site-typography .mecpl-awards-page #emblem-title,
-    .site-typography .careers-page h1.careers-hero-title {
+    .site-typography .careers-page h1.careers-hero-title,
+    .site-typography .mecpl-contact-page .contact-hero h1 {
       font-size: clamp(36px, 7vw, 64px) !important;
     }
   }
@@ -54,11 +69,170 @@
     font-weight: 500 !important;
     font-synthesis: none !important;
     letter-spacing: 0 !important;
-    text-transform: none !important;
   }
 }
 
 .emblem-hero-content > p {
   max-width: 560px;
   text-wrap: balance;
+}
+
+@layer mecpl-font-spec {
+  /* Shared Lovable-style heading scales; change these once for every matching page. */
+  .site-typography {
+    --mecpl-shared-section-heading-size: 36px;
+    --mecpl-shared-section-heading-size-mobile: 30px;
+    --mecpl-shared-cta-heading-size: 48px;
+    --mecpl-shared-cta-heading-size-mobile: 36px;
+  }
+
+  .site-typography .home-page-typography #clients-title,
+  .site-typography .home-page-typography #about h2.home-heading-26,
+  .site-typography .home-page-typography #services h2.home-services-title,
+  .site-typography .home-page-typography #featured-projects h2.home-heading-26,
+  .site-typography .home-page-typography #rising-projects h2.home-heading-26,
+  .site-typography .home-page-typography #people-safety #people-safety-title,
+  .site-typography .home-page-typography #testimonials #testimonials-title,
+  .site-typography .about-page #about-story-film-title,
+  .site-typography .about-page #mecpl-live-story-film-title,
+  .site-typography .about-page .abt-values-section h2.abt-values-title,
+  .site-typography .about-page #purpose-title,
+  .site-typography .about-page #journey-heading,
+  .site-typography .about-page .abt-founder-section h2.abt-founder-title,
+  .site-typography .about-page #abt3 h2.page-title-font,
+  .site-typography .about-page #certifications h2.abt-awards-section-title,
+  .site-typography .about-page .abt-sectors-section h2.abt-sectors-title,
+  .site-typography :is(.projects-page, .completed-projects-page) #architecture-approach h2,
+  .site-typography :is(.projects-page, .completed-projects-page) #project-explorer h2,
+  .site-typography .mecpl-awards-page .aw-groups h2.mecpl-role-h2-medium,
+  .site-typography .cert-page .cert-standards h2,
+  .site-typography.site-typography .careers-page #career-culture-title,
+  .site-typography.site-typography .careers-page #career-principles h2#career-principles-title,
+  .site-typography.site-typography .careers-page #abt4 .cb-header h2#cb-process-title,
+  .site-typography.site-typography .careers-page #careers-stories-title,
+  .site-typography.site-typography .careers-page #career-paths-title,
+  .site-typography.site-typography .careers-page #careers-life-title,
+  .site-typography.site-typography .careers-page #careers-hiring-title,
+  .site-typography.site-typography .careers-page #open-positions-title,
+  .site-typography.site-typography .careers-page #apply-form h2.careers-section-title.careers-sentence-case,
+  .site-typography.site-typography .mecpl-contact-page .cp-head h2 {
+    font-family: var(--mecpl-font-display) !important;
+    font-size: var(--mecpl-shared-section-heading-size) !important;
+    font-weight: var(--mecpl-spec-weight-display, 500) !important;
+    font-synthesis: none !important;
+    line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-transform: capitalize !important;
+  }
+
+  .site-typography.site-typography .about-page .abt-cta-section h2,
+  .site-typography .projects-page #project-contact h2,
+  .site-typography .ongoing-projects-page h2.mecpl-type-section-title,
+  .site-typography .mecpl-awards-page .aw-cta h2.mecpl-role-h2-medium,
+  .site-typography .cert-awards-cta #cert-awards-cta-title,
+  .site-typography.site-typography .careers-page .careers-bottom-cta h2.careers-sentence-case,
+  .site-typography.site-typography .mecpl-contact-page .cp-cta h2 {
+    font-family: var(--mecpl-font-display) !important;
+    font-size: var(--mecpl-shared-cta-heading-size) !important;
+    font-weight: var(--mecpl-spec-weight-display, 500) !important;
+    font-synthesis: none !important;
+    line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-transform: capitalize !important;
+  }
+
+  @media (max-width: 767px) {
+    .site-typography .home-page-typography #clients-title,
+    .site-typography .home-page-typography #about h2.home-heading-26,
+    .site-typography .home-page-typography #services h2.home-services-title,
+    .site-typography .home-page-typography #featured-projects h2.home-heading-26,
+    .site-typography .home-page-typography #rising-projects h2.home-heading-26,
+    .site-typography .home-page-typography #people-safety #people-safety-title,
+    .site-typography .home-page-typography #testimonials #testimonials-title,
+    .site-typography .about-page #about-story-film-title,
+    .site-typography .about-page #mecpl-live-story-film-title,
+    .site-typography .about-page .abt-values-section h2.abt-values-title,
+    .site-typography .about-page #purpose-title,
+    .site-typography .about-page #journey-heading,
+    .site-typography .about-page .abt-founder-section h2.abt-founder-title,
+    .site-typography .about-page #abt3 h2.page-title-font,
+    .site-typography .about-page #certifications h2.abt-awards-section-title,
+    .site-typography .about-page .abt-sectors-section h2.abt-sectors-title,
+    .site-typography :is(.projects-page, .completed-projects-page) #architecture-approach h2,
+    .site-typography :is(.projects-page, .completed-projects-page) #project-explorer h2,
+    .site-typography .mecpl-awards-page .aw-groups h2.mecpl-role-h2-medium,
+    .site-typography .cert-page .cert-standards h2,
+    .site-typography.site-typography .careers-page #career-culture-title,
+    .site-typography.site-typography .careers-page #career-principles h2#career-principles-title,
+    .site-typography.site-typography .careers-page #abt4 .cb-header h2#cb-process-title,
+    .site-typography.site-typography .careers-page #careers-stories-title,
+    .site-typography.site-typography .careers-page #career-paths-title,
+    .site-typography.site-typography .careers-page #careers-life-title,
+    .site-typography.site-typography .careers-page #careers-hiring-title,
+    .site-typography.site-typography .careers-page #open-positions-title,
+    .site-typography.site-typography .careers-page #apply-form h2.careers-section-title.careers-sentence-case,
+    .site-typography.site-typography .mecpl-contact-page .cp-head h2 {
+      font-size: var(--mecpl-shared-section-heading-size-mobile) !important;
+    }
+
+    .site-typography.site-typography .about-page .abt-cta-section h2,
+    .site-typography .projects-page #project-contact h2,
+    .site-typography .ongoing-projects-page h2.mecpl-type-section-title,
+    .site-typography .mecpl-awards-page .aw-cta h2.mecpl-role-h2-medium,
+    .site-typography .cert-awards-cta #cert-awards-cta-title,
+    .site-typography.site-typography .careers-page .careers-bottom-cta h2.careers-sentence-case,
+    .site-typography.site-typography .mecpl-contact-page .cp-cta h2 {
+      font-size: var(--mecpl-shared-cta-heading-size-mobile) !important;
+    }
+  }
+
+  /* Keep standard section headings & CTAs in Title Case, but retain uppercase 500-weight hero banners. */
+  .site-typography.site-typography.site-typography.site-typography.site-typography :is(h1, h2, h3, h4, h5, h6):not(#mecpl-heading-case-anchor),
+  .site-typography.site-typography.site-typography.site-typography.site-typography :is(h1, h2, h3, h4, h5, h6):not(#mecpl-heading-case-anchor) * {
+    text-transform: capitalize !important;
+  }
+
+  .site-typography.site-typography.site-typography.site-typography.site-typography :is(
+    main h1.hp-banner-title,
+    .about-page h1.about-hero-title,
+    .ongoing-projects-page h1.page-title-font,
+    .careers-page h1.careers-hero-title,
+    .mecpl-contact-page .contact-hero h1,
+    .cert-page #cert-title,
+    .mecpl-awards-page #emblem-title
+  ):not(#mecpl-banner-case-anchor),
+  .site-typography.site-typography.site-typography.site-typography.site-typography :is(
+    main h1.hp-banner-title,
+    .about-page h1.about-hero-title,
+    .ongoing-projects-page h1.page-title-font,
+    .careers-page h1.careers-hero-title,
+    .mecpl-contact-page .contact-hero h1,
+    .cert-page #cert-title,
+    .mecpl-awards-page #emblem-title
+  ):not(#mecpl-banner-case-anchor) * {
+    font-family: var(--mecpl-font-display) !important;
+    font-weight: 500 !important;
+    font-synthesis: none !important;
+    text-transform: uppercase !important;
+  }
+
+  /* Keep every page banner aligned with Home's mobile heading scale. */
+  @media (max-width: 767px) {
+    .site-typography .home-page-typography .home-hero-banner h1.hp-banner-title,
+    .site-typography .home-page-typography .home-hero-banner h1.hp-banner-title .hp-banner-line,
+    .site-typography .about-page h1.about-hero-title,
+    .site-typography .about-page h1.about-hero-title .hp-banner-line,
+    .site-typography .projects-page h1.hp-banner-title,
+    .site-typography .completed-projects-page h1.hp-banner-title,
+    .site-typography .completed-projects-page h1.hp-banner-title .hp-banner-line,
+    .site-typography .ongoing-projects-page h1.page-title-font,
+    .site-typography .cert-page #cert-title,
+    .site-typography .mecpl-awards-page #emblem-title,
+    .site-typography .careers-page h1.careers-hero-title,
+    .site-typography .mecpl-contact-page .contact-hero h1,
+    .site-typography .mecpl-contact-page .contact-hero h1 * {
+      font-size: clamp(36px, 10vw, 56px) !important;
+      line-height: 1.08 !important;
+    }
+  }
 }
