@@ -101,6 +101,12 @@
   .mecpl-contact-page .contact-hero__subtitle { font-size: 0.875rem !important; }
   .mecpl-contact-page .cp-why p { font-size: 0.75rem !important; }
   .mecpl-contact-page .cp-button { font-size: 0.75rem !important; }
+  .site-typography .mecpl-contact-page .cp-creds .cp-text-link {
+    color: var(--cp-red) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+  }
   @media (max-width: 1023px) {
     .site-typography .mecpl-contact-page .contact-hero h1 {
       font-size: var(--mecpl-type-shared-banner, clamp(36px, 7vw, 64px)) !important;
@@ -156,7 +162,7 @@
   align-items: center;
   gap: 8px;
   color: var(--cp-red);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-decoration: none;
@@ -164,7 +170,7 @@
 }
 .cp-text-link svg { transition: transform 180ms ease; }
 .cp-text-link:hover svg { transform: translateX(3px); }
-.cp-text-link--light { color: #ff7b7e; }
+.cp-text-link--light { color: var(--cp-red); }
 .cp-center-link { margin-top: 36px; text-align: center; }
 
 /* ---------- 1. Hero ---------- */
@@ -623,10 +629,4 @@
     transition-duration: 0.01ms !important;
   }
   .cp-logos-track, .cp-quotes-track { animation: none; }
-}
-
-/* Visual edit: black text for light section subtitles and testimonial quotes */
-.mecpl-contact-page .cp-head:not(.cp-head--dark) p,
-.mecpl-contact-page .cp-quotes p {
-  color: #000;
 }
