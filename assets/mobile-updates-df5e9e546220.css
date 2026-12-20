@@ -250,3 +250,10 @@
   .cbm-copy { animation: none !important; }
 }
 
+
+/* Center the fifth Completed Projects award on narrow mobile screens. */
+@media (max-width: 639px) {
+  .completed-projects-page #project-awards > div > :last-child {
+    grid-column: 1 / -1;
+  }
+}
