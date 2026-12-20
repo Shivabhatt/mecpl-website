@@ -189,6 +189,14 @@
       font-size: var(--mecpl-shared-section-heading-size-mobile) !important;
       line-height: 1 !important;
     }
+
+    .site-typography.site-typography .careers-page #employee-stories h2#careers-stories-title,
+    .site-typography.site-typography .careers-page #career-paths h2#career-paths-title,
+    .site-typography.site-typography .careers-page #careers-life h2#careers-life-title,
+    .site-typography.site-typography .careers-page #open-positions h2#open-positions-title {
+      font-size: var(--mecpl-shared-section-heading-size-mobile) !important;
+      line-height: 1 !important;
+    }
   }
 
   /* Keep standard section headings & CTAs in Title Case, but retain uppercase 500-weight hero banners. */
