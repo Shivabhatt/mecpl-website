@@ -184,6 +184,11 @@
     .site-typography.site-typography .mecpl-contact-page .cp-cta h2 {
       font-size: var(--mecpl-shared-cta-heading-size-mobile) !important;
     }
+
+    .site-typography.home-route .home-page-typography #about .home-about-heading h2.home-intro-title {
+      font-size: var(--mecpl-shared-section-heading-size-mobile) !important;
+      line-height: 1 !important;
+    }
   }
 
   /* Keep standard section headings & CTAs in Title Case, but retain uppercase 500-weight hero banners. */
