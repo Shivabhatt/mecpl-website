@@ -1,0 +1,78 @@
+/* Home statistics — phone-only design. Layout stays unlayered so it beats the base resets. */
+@media (max-width: 767.98px) {
+  .site-typography.home-route .home-page-typography #stats h2.home-stats-trust-heading.mecpl-role-h2-medium {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+}
+
+/* Type overrides belong to the font-spec layer to outrank the shared stat sizes. */
+@layer mecpl-font-spec {
+  @media (max-width: 767.98px) {
+    .site-typography .home-page-typography #stats {
+      padding: 40px 20px !important;
+    }
+    .site-typography .home-page-typography #stats h2 .home-stats-trust-rank {
+      color: #ec3338 !important;
+      font-size: 48px !important;
+      line-height: 1 !important;
+    }
+    .site-typography .home-page-typography #stats .home-stat-item {
+      padding: 16px 8px !important;
+    }
+    .site-typography .home-page-typography #stats .home-stat-item :is(.stat-num, .home-stat-unit) {
+      font-size: 16px !important;
+      line-height: 1.1 !important;
+    }
+    .site-typography .home-page-typography #stats .home-stat-item .home-stat-label {
+      font-size: 12px !important;
+      line-height: 1.4 !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.12em !important;
+    }
+  }
+}
+
+/* Phone design: photo first, a white card lifted over it, and tinted metric tiles. */
+@media (max-width: 767.98px) {
+  #people-safety .ps-section-heading { padding-bottom: 24px; }
+  #people-safety :is(.ps-panel, .ps-shell) { background: #ffffff; }
+  #people-safety .ps-panel { grid-template-rows: auto auto; padding-bottom: 28px; }
+  #people-safety .ps-panel .ps-carousel {
+    grid-column: 1;
+    grid-row: 1;
+    aspect-ratio: 4 / 3.4;
+  }
+  #people-safety .ps-carousel-controls { right: 16px; bottom: 56px; }
+  #people-safety .ps-panel .ps-copy {
+    z-index: 3;
+    grid-column: 1;
+    grid-row: 2;
+    margin: -44px 16px 0;
+    padding: 26px 18px 18px;
+    border-top: 3px solid #ec3338;
+    background: #ffffff;
+    box-shadow: 0 14px 36px rgba(31, 34, 38, 0.14);
+  }
+  #people-safety .ps-copy h3.people-safety-heading { color: #232529; }
+  #people-safety .ps-panel .ps-copy p { color: #55595f; }
+  #people-safety .ps-copy .ps-link { align-self: flex-start; }
+  #people-safety .ps-panel .ps-copy .ps-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 22px;
+    padding: 0;
+    border: 0;
+  }
+  #people-safety .ps-panel .ps-stat {
+    align-items: flex-start;
+    padding: 14px 12px;
+    border: 0;
+    background: #f5f2ee;
+    text-align: left;
+  }
+  #people-safety .ps-stat-icon { width: 20px; height: 20px; margin-bottom: 10px; }
+  #people-safety .ps-stat span { color: #3e4146; }
+}
