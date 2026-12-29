@@ -1,0 +1,87 @@
+/* Banner film: screen-height like the other banners. The sides are never cropped, so project names stay
+   whole; only the film's black top and bottom bars are trimmed to fit. */
+.about-page .about-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: auto !important;
+  min-height: 100vh !important;
+  padding-top: var(--about-nav-height, 80px) !important;
+  background: #000;
+}
+
+.about-page .about-hero-background,
+.about-page .about-hero-background video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.about-page .about-hero-scroll-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 0 40px;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .about-page .about-hero {
+    height: 100vh !important;
+  }
+
+  .about-page .about-hero-background {
+    position: absolute;
+    inset: var(--about-nav-height, 80px) 0 0;
+    width: auto;
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+
+  .about-page .about-hero-background video {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: auto;
+    transform: translateY(-50%);
+  }
+
+  .about-page .about-hero-scroll-content {
+    position: absolute;
+    inset: var(--about-nav-height, 80px) 0 0;
+    padding: 0 0 6vh;
+  }
+}
+
+/* Banner film sound toggle: sits on the film's lower-right, clear of the project-name captions. */
+.about-page .about-hero-sound {
+  position: absolute;
+  z-index: 4;
+  right: 12px;
+  top: calc(var(--about-nav-height, 80px) + 56.25vw - 56px);
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(15, 17, 20, 0.6);
+  cursor: pointer;
+}
+
+.about-page .about-hero-sound:hover { background: #ec3338; border-color: #ec3338; }
+.about-page .about-hero-sound:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (min-width: 1024px) {
+  .about-page .about-hero-sound {
+    top: auto;
+    right: 32px;
+    bottom: 48px;
+  }
+}
