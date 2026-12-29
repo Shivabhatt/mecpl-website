@@ -1,0 +1,59 @@
+/* Banner film: screen-height like the other banners. The sides are never cropped, so project names stay
+   whole; only the film's black top and bottom bars are trimmed to fit. */
+.about-page .about-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: auto !important;
+  min-height: 100vh !important;
+  padding-top: var(--about-nav-height, 80px) !important;
+  background: #000;
+}
+
+.about-page .about-hero-background,
+.about-page .about-hero-background video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.about-page .about-hero-scroll-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 0 40px;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .about-page .about-hero {
+    height: 100vh !important;
+  }
+
+  .about-page .about-hero-background {
+    position: absolute;
+    inset: var(--about-nav-height, 80px) 0 0;
+    width: auto;
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+
+  .about-page .about-hero-background video {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: auto;
+    transform: translateY(-50%);
+  }
+
+  .about-page .about-hero-scroll-content {
+    position: absolute;
+    inset: var(--about-nav-height, 80px) 0 0;
+    padding: 0 0 6vh;
+  }
+}
