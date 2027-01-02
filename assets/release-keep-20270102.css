@@ -1,0 +1,8 @@
+/* Keep the published white backgrounds for the About awards block and the Awards lists. */
+.about-page .abt-awards-section.abt-awards-glass,
+.about-page .abt-awards-glass-inner { background: #fff; }
+.about-page .abt-awards-glass .abt-lg-glass-container { padding-top: 48px; box-shadow: none; }
+.mecpl-awards-page .aw-groups { background: #fff; }
+@media (max-width: 767px) {
+  .about-page .abt-awards-glass .abt-lg-glass-container { padding-top: 64px; }
+}
