@@ -1,0 +1,2 @@
+/* Contact credential cards are all red, overriding the older alternating colours. */
+.mecpl-contact-page .cp-creds li { background: #ec3338; }
